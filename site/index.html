@@ -301,7 +301,7 @@
           </div>
           <pre class="diff" aria-describedby="diff-desc"><span class="l c"><span class="k">apiVersion</span>: "config.songbird-fw.com/v1alpha1"</span><span class="l c"><span class="k">kind</span>: "RuleSet"</span><span class="l c"><span class="k">metadata</span>:</span><span class="l c">  <span class="k">name</span>: "internal-to-untrusted"</span><span class="l c"><span class="k">spec</span>:</span><span class="l c">  <span class="k">from</span>: "internal"</span><span class="l c">  <span class="k">to</span>: "untrusted"</span><span class="l c">  <span class="k">rules</span>:</span><span class="l c">    - <span class="k">name</span>: "block-printers-internet"</span><span class="l c">      <span class="k">source</span>: ["printers"]</span><span class="l c">      <span class="k">action</span>: "drop"</span><span class="l c">      <span class="k">log</span>: "all"</span><span class="l a">    - <span class="k">name</span>: "lan-web-dns"</span><span class="l a">      <span class="k">comment</span>: "Only web, DNS and ping out"</span><span class="l a">      <span class="k">source</span>: ["grp-lan"]</span><span class="l a">      <span class="k">destination</span>: ["any"]</span><span class="l a">      <span class="k">service</span>: ["web", "dns", "ping"]</span><span class="l a">      <span class="k">action</span>: "accept"</span><span class="l a">      <span class="k">nat</span>: { <span class="k">type</span>: "snat" }</span></pre>
           <figcaption class="plate-foot" id="diff-desc">
-            <span class="ok">schema: 43 objects, 0 errors</span>
+            <span class="ok">schema: 57 objects, 0 errors</span>
             <span class="ok">2 approvals</span>
             <span>merge applies the RuleSet atomically</span>
           </figcaption>
@@ -426,13 +426,13 @@
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/songbird-fw/songbird-fw/tree/main/adr" rel="noopener">Decision records</a></th>
-              <td>18 ADRs, one file per decision, never deleted: YAML in Git as source of truth, forwarding model, own conntrack, kernel floor, Go control plane, cilium/ebpf, Hadron as appliance OS, CRD-style objects.</td>
-              <td class="state">7 accepted <i>11 proposed</i></td>
+              <td>20 ADRs, one file per decision, never deleted: YAML in Git as source of truth, forwarding model, own conntrack, kernel floor, Go control plane, cilium/ebpf, Hadron as appliance OS, CRD-style objects.</td>
+              <td class="state">14 accepted <i>6 proposed</i></td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/songbird-fw/songbird-fw/tree/main/schema" rel="noopener">Configuration schema</a></th>
               <td>JSON Schema 2020-12 for <code>config.songbird-fw.com/v1alpha1</code>: Address, AddressGroup, Service, Interface, Zone, RuleSet, Color, System. Example configuration and a negative corpus.</td>
-              <td class="state">43 valid objects <i>49 cases that must fail</i></td>
+              <td class="state">57 valid objects <i>48 cases that must fail</i></td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/songbird-fw/songbird-fw/blob/main/docs/test-plan.md" rel="noopener">Test Plan</a></th>
