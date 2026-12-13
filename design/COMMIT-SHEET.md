@@ -4,7 +4,7 @@
 
 ## 1. Peak / Signature
 
-**The firewall rule as a pull request.** The hero's right half is an ink plate carrying a real `RuleSet` from the project's schema corpus (`internal-to-untrusted.yaml`) rendered as a reviewed git diff, oversized: the `+` lines are the only thing on the page that is brand-magenta, the review line underneath ("2 approvals · schema valid · 104 objects") is literal copy from the CI gate. A visitor describes it as "the site where the firewall config is a code review". Zero generated assets: the signature is the product's own artefact, typeset.
+**The firewall rule as a pull request.** The hero's right half is an ink plate carrying a real `RuleSet` from the project's schema corpus (`internal-to-untrusted.yaml`) rendered as a reviewed git diff, oversized: the `+` lines are the only thing on the page that is brand-magenta, the review line underneath ("2 approvals · schema valid · 57 objects") is literal copy from the CI gate. A visitor describes it as "the site where the firewall config is a code review". Zero generated assets: the signature is the product's own artefact, typeset.
 
 ## 2. Color
 
