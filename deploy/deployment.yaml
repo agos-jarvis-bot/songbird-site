@@ -26,7 +26,8 @@ spec:
       containers:
         - name: nginx
           # nginxinc/nginx-unprivileged:1.31.7-alpine — listens on 8080 as uid 101, no root anywhere
-          image: nginxinc/nginx-unprivileged:1.31.7-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+          # nginx/nginx-unprivileged 1.31.11-alpine (multi-arch index), uid 101, listens on 8080
+          image: docker.io/nginx/nginx-unprivileged:1.31.11-alpine@sha256:0f745d7ec5cb09d75655840bbb697623f07feff3a35c5d9125c2275639c5bf55
           ports:
             - name: http
               containerPort: 8080
