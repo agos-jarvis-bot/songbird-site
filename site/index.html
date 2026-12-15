@@ -301,7 +301,7 @@
           </div>
           <pre class="diff" aria-describedby="diff-desc"><span class="l c"><span class="k">apiVersion</span>: "config.songbird-fw.com/v1alpha1"</span><span class="l c"><span class="k">kind</span>: "RuleSet"</span><span class="l c"><span class="k">metadata</span>:</span><span class="l c">  <span class="k">name</span>: "internal-to-untrusted"</span><span class="l c"><span class="k">spec</span>:</span><span class="l c">  <span class="k">from</span>: "internal"</span><span class="l c">  <span class="k">to</span>: "untrusted"</span><span class="l c">  <span class="k">rules</span>:</span><span class="l c">    - <span class="k">name</span>: "block-printers-internet"</span><span class="l c">      <span class="k">source</span>: ["printers"]</span><span class="l c">      <span class="k">action</span>: "drop"</span><span class="l c">      <span class="k">log</span>: "all"</span><span class="l a">    - <span class="k">name</span>: "lan-web-dns"</span><span class="l a">      <span class="k">comment</span>: "Only web, DNS and ping out"</span><span class="l a">      <span class="k">source</span>: ["grp-lan"]</span><span class="l a">      <span class="k">destination</span>: ["any"]</span><span class="l a">      <span class="k">service</span>: ["web", "dns", "ping"]</span><span class="l a">      <span class="k">action</span>: "accept"</span><span class="l a">      <span class="k">nat</span>: { <span class="k">type</span>: "snat" }</span></pre>
           <figcaption class="plate-foot" id="diff-desc">
-            <span class="ok">schema: 57 objects, 0 errors</span>
+            <span class="ok">schema: 60 objects, 0 errors</span>
             <span class="ok">2 approvals</span>
             <span>merge applies the RuleSet atomically</span>
           </figcaption>
@@ -319,7 +319,7 @@
           <dl class="facts">
             <div class="fact">
               <dt>Default deny, written down</dt>
-              <dd>Traffic between two zones is dropped unless a RuleSet says otherwise. An empty RuleSet is a valid, explicit statement (<code>rules: []</code>), and the schema ships a negative corpus of 49 configurations that must fail validation. <span class="ref">schema/examples/invalid</span></dd>
+              <dd>Traffic between two zones is dropped unless a RuleSet says otherwise. An empty RuleSet is a valid, explicit statement (<code>rules: []</code>), and the schema ships a negative corpus of 80 configurations that must fail validation. <span class="ref">schema/examples/invalid</span></dd>
             </div>
             <div class="fact">
               <dt>eBPF on the interface</dt>
@@ -426,13 +426,13 @@
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/songbird-fw/songbird-fw/tree/main/adr" rel="noopener">Decision records</a></th>
-              <td>20 ADRs, one file per decision, never deleted: YAML in Git as source of truth, forwarding model, own conntrack, kernel floor, Go control plane, cilium/ebpf, Hadron as appliance OS, CRD-style objects.</td>
-              <td class="state">14 accepted <i>6 proposed</i></td>
+              <td>21 ADRs, one file per decision, never deleted: YAML in Git as source of truth, forwarding model, own conntrack, kernel floor, Go control plane, cilium/ebpf, Hadron as appliance OS, CRD-style objects.</td>
+              <td class="state">14 accepted <i>6 proposed · 1 superseded</i></td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/songbird-fw/songbird-fw/tree/main/schema" rel="noopener">Configuration schema</a></th>
               <td>JSON Schema 2020-12 for <code>config.songbird-fw.com/v1alpha1</code>: Address, AddressGroup, Service, Interface, Zone, RuleSet, Color, System. Example configuration and a negative corpus.</td>
-              <td class="state">57 valid objects <i>49 cases that must fail</i></td>
+              <td class="state">60 valid objects <i>80 cases that must fail</i></td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/songbird-fw/songbird-fw/blob/main/docs/test-plan.md" rel="noopener">Test Plan</a></th>
@@ -462,7 +462,7 @@
           </div>
         </div>
         <ul class="asks">
-          <li><b>Review a proposed ADR</b><p>Eleven decisions are still proposed. The kernel floor (ADR-0013), the DHCP and DNS engines (ADR-0014) and the capacity limits (ADR-0006) want opinions from people who run networks.</p></li>
+          <li><b>Review a proposed ADR</b><p>Six decisions are still proposed. The kernel floor (ADR-0013), the DHCP and DNS engines (ADR-0014) and the capacity limits (ADR-0006) want opinions from people who run networks.</p></li>
           <li><b>Break the schema</b><p>Write a configuration that should be rejected and is not. Each one becomes a numbered case in <code>schema/examples/invalid</code> and a test the validator must keep failing.</p></li>
           <li><b>Report your hardware</b><p>Native XDP depends on the NIC driver. Which cards and kernels you run, and what <code>ethtool</code> says about them, is the evidence behind the reference platform (ADR-0007).</p></li>
           <li><b>Edit the documents</b><p>Right now the documents are the product. An ambiguous requirement or a diagram that does not match the text is a real bug; file it like one.</p></li>
