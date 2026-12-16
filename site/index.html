@@ -287,7 +287,7 @@
         <div class="hero-copy">
           <h1 id="h1">A firewall you <span class="u">review</span> like code.</h1>
           <p class="lead">Songbird is an open-source network firewall for Linux. Policy is YAML in a Git repository, the data plane is eBPF on the NIC, and a change reaches production the way code does: as a validated, reviewed commit.</p>
-          <p class="status"><b>Status:</b> design phase, no release yet. The requirements, the architecture, eighteen decision records and the configuration schema are public; the code is written as a consequence of those documents.</p>
+          <p class="status"><b>Status:</b> design phase, no release yet. The requirements, the architecture, twenty-one decision records, the configuration schema and the Go validator CLI are public; the rest of the code is written as a consequence of those documents.</p>
           <div class="cta-row">
             <a class="button button-primary" href="https://github.com/songbird-fw/songbird-fw#readme" rel="noopener">Read the design documents</a>
             <a class="button button-ghost" href="https://github.com/songbird-fw/songbird-fw" rel="noopener">Follow on GitHub</a>
@@ -404,20 +404,20 @@
         <p class="intro">The repository ships its reasoning before its binaries. Every artefact below exists today, is versioned, and changes through pull requests like everything else will.</p>
 
         <table class="artefacts">
-          <caption>songbird-fw/songbird-fw · state as of October 2026</caption>
+          <caption>songbird-fw/songbird-fw · state as of December 2026</caption>
           <thead>
             <tr><th scope="col">Artefact</th><th scope="col">What it fixes</th><th scope="col">State</th></tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row"><a href="https://github.com/songbird-fw/songbird-fw/blob/main/docs/requirements-analysis.md" rel="noopener">Requirements Analysis</a></th>
-              <td>Stakeholders, glossary, constraints, 90-odd requirements each with a verification criterion, explicit exclusions, traceability.</td>
-              <td class="state">2.0.6-draft <i>in team review</i></td>
+              <td>Stakeholders, glossary, constraints, 147 requirements each with a verification criterion, explicit exclusions, traceability.</td>
+              <td class="state">2.0.7-draft <i>in team review</i></td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/songbird-fw/songbird-fw/blob/main/docs/project-plan.md" rel="noopener">Project Plan</a></th>
               <td>Release roadmap, scope of MVP 0.1, milestones, work breakdown, risks, process rules.</td>
-              <td class="state">0.2.2-draft <i>for team decision</i></td>
+              <td class="state">0.2.10-draft <i>for team decision</i></td>
             </tr>
             <tr>
               <th scope="row"><a href="https://github.com/songbird-fw/songbird-fw/tree/main/docs/architecture" rel="noopener">Architecture</a></th>
@@ -437,7 +437,7 @@
             <tr>
               <th scope="row"><a href="https://github.com/songbird-fw/songbird-fw/blob/main/docs/test-plan.md" rel="noopener">Test Plan</a></th>
               <td>How each requirement is verified: unit, eBPF, integration, benchmark; the coverage matrix from requirement to test.</td>
-              <td class="state">0.1.1-draft <i>milestone M0</i></td>
+              <td class="state">0.1.8-draft <i>milestone M0</i></td>
             </tr>
           </tbody>
         </table>
@@ -455,7 +455,7 @@
       <div class="container contribute-grid">
         <div>
           <h2 id="contrib-h">Where help is useful right now</h2>
-          <p class="intro" style="margin-top:1rem">No code to compile yet means the most valuable contributions are the ones that are usually hardest to get: a second pair of eyes on a decision, a configuration that should not validate, a NIC that does not behave.</p>
+          <p class="intro" style="margin-top:1rem">The validator and formatter are in Go while the eBPF data plane is still ahead, so the most valuable contributions right now are a second pair of eyes on a decision, a configuration that should not validate, or a NIC that does not behave.</p>
           <div class="cta-row">
             <a class="button button-primary" href="https://github.com/songbird-fw/songbird-fw/issues" rel="noopener">Open the issue tracker</a>
             <a href="mailto:contact@songbird-fw.com">contact@songbird-fw.com</a>
@@ -485,7 +485,7 @@
             <li><a href="https://github.com/songbird-fw/songbird-fw" rel="noopener">Main repository</a></li>
             <li><a href="https://github.com/songbird-fw/songbird-fw/tree/main/adr" rel="noopener">Decision records</a></li>
             <li><a href="https://github.com/songbird-fw/songbird-fw/tree/main/schema" rel="noopener">Configuration schema</a></li>
-            <li><a href="https://github.com/songbird-fw/songbird-prototypes" rel="noopener">Prototypes (archived)</a></li>
+            <li><a href="https://github.com/songbird-fw/songbird-prototypes" rel="noopener">Prototypes</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-contribute">
