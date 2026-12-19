@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: songbird-site
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/songbird-fw/songbird-site.git
+    targetRevision: main
+    path: .
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: songbird-site
+  syncPolicy:
+    automated:
+      # Every commit on main is rolled out within ~3 minutes (default poll interval).
+      prune: true     # a resource removed from git is removed from the cluster
+      selfHeal: true  # manual drift from the repository is reverted
+    syncOptions:
+      # The Namespace is part of the manifests in this repository, so ArgoCD owns it too.
+      - CreateNamespace=false
