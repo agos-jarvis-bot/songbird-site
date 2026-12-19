@@ -1,0 +1,28 @@
+# ArgoCD web UI at https://argocd.songbird-fw.org. TLS ends at Traefik (cert-manager)
+# and argocd-server runs in insecure mode behind it (server.insecure=true in
+# argocd-cmd-params-cm), same pattern as the site itself.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd-server
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.middlewares: argocd-redirect-https@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - secretName: argocd-server-tls
+      hosts:
+        - argocd.songbird-fw.org
+  rules:
+    - host: argocd.songbird-fw.org
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: argocd-server
+                port:
+                  number: 80

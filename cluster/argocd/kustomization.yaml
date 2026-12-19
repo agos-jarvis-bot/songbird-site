@@ -1,0 +1,11 @@
+# ArgoCD glue for the site. Apply once from the repository root:
+#   kubectl apply -k cluster/argocd
+# After that ArgoCD polls this repository's main branch and syncs the cluster
+# by itself; do not kubectl apply the site by hand anymore.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: argocd
+resources:
+  - application.yaml
+  - ingress.yaml
+  - middleware-redirect-https.yaml

@@ -11,29 +11,42 @@ site/                 index.html, 404.html, robots.txt, assets/ (logo, icons, se
 deploy/               Kubernetes manifests: Namespace, Deployment (nginx-unprivileged), Service,
                       Ingress (Traefik + cert-manager), Traefik Middleware (http→https), nginx conf
 kustomization.yaml    turns site/ into ConfigMaps and wires the manifests together
-cluster/              one-off cluster prerequisites (Let's Encrypt ClusterIssuers)
+cluster/              one-off cluster prerequisites (Let's Encrypt ClusterIssuers, ArgoCD)
 design/               COMMIT-SHEET.md (the design decisions) and DESIGN.md (the style contract)
 ```
 
 ## Deploy
 
-Prerequisites on the cluster (done once):
+Deployment is automatic: ArgoCD watches this repository's `main` branch and syncs the cluster
+with the kustomization in the repository root. A merged change is live within about three
+minutes, and a manual `kubectl apply` of the site is neither needed nor wanted: ArgoCD
+self-heals any drift from the repository.
+
+Cluster prerequisites (done once, in this order):
 
 ```bash
 # cert-manager, then the Let's Encrypt issuers
 kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.21.2/cert-manager.yaml
 kubectl apply -f cluster/clusterissuer-letsencrypt.yaml
+
+# ArgoCD (non-HA v3.6.7) in namespace argocd; --server-side is required for the CRDs
+kubectl create namespace argocd
+kubectl apply --server-side --force-conflicts -n argocd \
+  -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
+# TLS ends at Traefik, so argocd-server runs insecure behind it
+kubectl -n argocd patch cm argocd-cmd-params-cm --type merge -p '{"data":{"server.insecure":"true"}}'
+kubectl -n argocd rollout restart deploy/argocd-server
+
+# The Application object for this repository + the ArgoCD web UI ingress
+kubectl apply -k cluster/argocd
 ```
 
-The site itself, from the repository root:
+The ArgoCD UI is at <https://argocd.songbird-fw.org>; it needs a Cloudflare `A` record
+`argocd` → `195.231.83.51` (proxied, SSL Full strict, like the site). The initial `admin`
+password is in `secret/argocd-initial-admin-secret` in namespace `argocd`.
 
-```bash
-kubectl apply -k .
-kubectl -n songbird-site rollout status deploy/songbird-site
-```
-
-`kustomize` generates the ConfigMaps from `site/` with a content hash in the name, so changing a
-file and re-applying rolls the pods; nothing is cached in the image. The Ingress carries the six
+`kustomize` generates the ConfigMaps from `site/` with a content hash in the name, so every
+content change rolls the Deployment; nothing is cached in the image. The Ingress carries the six
 hostnames and asks cert-manager for one certificate (`songbird-fw-tls`) via HTTP-01 through Traefik.
 
 Local preview, no cluster needed:
