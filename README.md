@@ -33,17 +33,28 @@ kubectl apply -f cluster/clusterissuer-letsencrypt.yaml
 kubectl create namespace argocd
 kubectl apply --server-side --force-conflicts -n argocd \
   -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
-# TLS ends at Traefik, so argocd-server runs insecure behind it
+# TLS ends at tailscale serve on the node, so argocd-server runs insecure behind it
 kubectl -n argocd patch cm argocd-cmd-params-cm --type merge -p '{"data":{"server.insecure":"true"}}'
 kubectl -n argocd rollout restart deploy/argocd-server
 
-# The Application object for this repository + the ArgoCD web UI ingress
+# The Application object for this repository
 kubectl apply -k cluster/argocd
 ```
 
-The ArgoCD UI is at <https://argocd.songbird-fw.org>; it needs a Cloudflare `A` record
-`argocd` → `195.231.83.51` (proxied, SSL Full strict, like the site). The initial `admin`
-password is in `secret/argocd-initial-admin-secret` in namespace `argocd`.
+The ArgoCD web UI is **not exposed on the internet**. It is reachable only from the tailnet via
+`tailscale serve` on the VPS node, which terminates TLS with the node's `ts.net` certificate and
+proxies to `argocd-server` (plain HTTP; `server.insecure=true`):
+
+```bash
+# on the node (persisted by tailscaled across reboots)
+IP=$(kubectl -n argocd get svc argocd-server -o jsonpath='{.spec.clusterIP}')
+tailscale serve --bg --https 443 http://$IP:80
+# -> https://<node>.<tailnet>.ts.net/   (this node: https://debian-aru-it3-01.skunk-garibaldi.ts.net/)
+```
+
+If the `argocd-server` Service is ever recreated, its ClusterIP changes: re-run the command with
+the new IP. The initial `admin` password is in `secret/argocd-initial-admin-secret` in namespace
+`argocd`; `kubectl -n argocd port-forward svc/argocd-server 8080:80` works too.
 
 `kustomize` generates the ConfigMaps from `site/` with a content hash in the name, so every
 content change rolls the Deployment; nothing is cached in the image. The Ingress carries the six
