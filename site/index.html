@@ -92,8 +92,7 @@
     .site-header { padding-block: 1.1rem; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
     .brand { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); }
-    .brand-mark { width: 2rem; height: 2rem; display: block; }
-    .brand-name { font-family: var(--font-mono); font-weight: 500; font-size: 1.05rem; letter-spacing: 0.01em; }
+    .brand-lockup { height: 2rem; width: auto; display: block; }
     .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(0.9rem, 2.5vw, 2rem); flex-wrap: wrap; justify-content: flex-end; }
     .site-nav a { color: var(--ink-text); text-decoration: none; font-weight: 600; font-size: var(--text-sm); border-bottom: 2px solid transparent; padding-bottom: 2px; transition: border-color var(--dur-ui) ease, color var(--dur-ui) ease; }
     @media (hover:hover) { .site-nav a:hover { border-color: var(--magenta); color: var(--ink); } }
@@ -235,8 +234,7 @@
     .site-footer a { color: var(--on-ink); text-decoration-color: var(--ink-2); }
     .site-footer a:hover { text-decoration-color: var(--magenta); color: var(--on-ink); }
     .footer-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
-    .footer-brand img { width: 3rem; height: 3rem; }
-    .footer-brand span { font-family: var(--font-mono); font-size: 1.1rem; color: var(--on-ink); }
+    .footer-brand img { height: 3rem; width: auto; display: block; }
     .footer-tagline { margin-top: 1rem; max-width: 36ch; }
     .footer-bottom { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--ink-2); display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; font-family: var(--font-mono); font-size: 0.8rem; }
 
@@ -265,8 +263,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Songbird home">
-        <img class="brand-mark" src="assets/songbird-mark.svg" alt="" width="32" height="32" aria-hidden="true">
-        <span class="brand-name">songbird</span>
+        <img class="brand-lockup" src="assets/songbird-lockup-light.svg" alt="" width="120" height="32">
       </a>
       <nav class="site-nav" aria-label="Primary">
         <ul>
@@ -475,7 +472,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="footer-brand" href="#top"><img src="assets/songbird-mark.svg" alt="" width="48" height="48" loading="lazy"><span>songbird</span></a>
+          <a class="footer-brand" href="#top"><img src="assets/songbird-lockup-dark.svg" alt="Songbird" width="180" height="48" loading="lazy"></a>
           <p class="footer-tagline">An open-source network firewall for Linux: YAML in Git, eBPF on the wire, reviewed like code.</p>
           <p class="footer-tagline">Released under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU AGPL-3.0</a>.</p>
         </div>

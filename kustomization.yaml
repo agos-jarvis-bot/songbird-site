@@ -23,6 +23,8 @@ configMapGenerator:
     files:
       - site/assets/songbird-mark.svg
       - site/assets/songbird-wing.svg
+      - site/assets/songbird-lockup-light.svg
+      - site/assets/songbird-lockup-dark.svg
       - site/assets/icon-32.png
       - site/assets/icon-192.png
       - site/assets/icon-512.png
