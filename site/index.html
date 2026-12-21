@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#12142b">
   <link rel="canonical" href="https://songbird-fw.org/">
+  <link rel="icon" type="image/svg+xml" href="assets/songbird-micro.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -91,8 +92,7 @@
     .site-header { padding-block: 1.1rem; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
     .brand { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); }
-    .brand-chip { width: 2.25rem; height: 2.25rem; background: var(--ink); display: grid; place-items: center; border-radius: 4px; }
-    .brand-chip img { width: 1.85rem; height: 1.85rem; display: block; }
+    .brand-mark { width: 2rem; height: 2rem; display: block; }
     .brand-name { font-family: var(--font-mono); font-weight: 500; font-size: 1.05rem; letter-spacing: 0.01em; }
     .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(0.9rem, 2.5vw, 2rem); flex-wrap: wrap; justify-content: flex-end; }
     .site-nav a { color: var(--ink-text); text-decoration: none; font-weight: 600; font-size: var(--text-sm); border-bottom: 2px solid transparent; padding-bottom: 2px; transition: border-color var(--dur-ui) ease, color var(--dur-ui) ease; }
@@ -151,7 +151,7 @@
     .plate-foot { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--ink-2); display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: var(--text-sm); color: var(--on-ink-dim); }
     .plate-foot .ok { color: var(--on-ink); }
     .plate-foot .ok::before { content: "✓ "; color: oklch(0.78 0.22 335); }
-    .plate-mark { position: absolute; right: clamp(0.75rem, 2.5vw, 2rem); bottom: 4.6rem; width: clamp(6rem, 12vw, 10rem); height: auto; opacity: 0.95; pointer-events: none; }
+    .plate-mark { position: absolute; right: clamp(0.75rem, 2.5vw, 2rem); bottom: 4.6rem; width: clamp(3.6rem, 7.2vw, 6rem); height: auto; opacity: 0.95; pointer-events: none; }
     @media (max-width: 899px) { .plate-mark { display: none; } }
 
     /* ───────────────────────── why ───────────────────────── */
@@ -265,7 +265,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Songbird home">
-        <span class="brand-chip" aria-hidden="true"><img src="assets/songbird-mark.png" alt="" width="256" height="256"></span>
+        <img class="brand-mark" src="assets/songbird-micro.svg" alt="" width="32" height="32" aria-hidden="true">
         <span class="brand-name">songbird</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
@@ -305,7 +305,7 @@
             <span class="ok">2 approvals</span>
             <span>merge applies the RuleSet atomically</span>
           </figcaption>
-          <img class="plate-mark" src="assets/songbird-mark.png" alt="" width="256" height="256" fetchpriority="high">
+          <img class="plate-mark" src="assets/songbird-mark.svg" alt="" width="96" height="96" fetchpriority="high">
         </figure>
       </div>
     </section>
@@ -475,7 +475,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="footer-brand" href="#top"><img src="assets/songbird-mark.png" alt="" width="256" height="256" loading="lazy"><span>songbird</span></a>
+          <a class="footer-brand" href="#top"><img src="assets/songbird-mark.svg" alt="" width="48" height="48" loading="lazy"><span>songbird</span></a>
           <p class="footer-tagline">An open-source network firewall for Linux: YAML in Git, eBPF on the wire, reviewed like code.</p>
           <p class="footer-tagline">Released under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU AGPL-3.0</a>.</p>
         </div>

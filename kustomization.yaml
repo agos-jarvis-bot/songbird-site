@@ -21,7 +21,8 @@ configMapGenerator:
       - site/robots.txt
   - name: site-assets
     files:
-      - site/assets/songbird-mark.png
+      - site/assets/songbird-mark.svg
+      - site/assets/songbird-micro.svg
       - site/assets/icon-32.png
       - site/assets/icon-192.png
       - site/assets/icon-512.png
