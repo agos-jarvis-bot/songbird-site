@@ -52,7 +52,7 @@ Fonts are self-hosted in `site/assets/fonts/` (latin subset only). No Google Fon
 
 ## Color rules
 - Tier: **committed**. Magenta carries the band, the `+` lines, links, focus, the primary button — roughly a fifth of the page; ink another fifth (two plates + footer). Everything else is `--page`/`--page-deep`.
-- Semantics: **magenta = something added or actionable** (diff additions, links, buttons, focus). **Ink = where code or the logo lives.** The logo's neon lives only on ink; the cut-out mark never sits on `--page` except inside the 2.25rem header chip (which is ink).
+- Semantics: **magenta = something added or actionable** (diff additions, links, buttons, focus). **Ink = where code or the logo lives.** The SVG lockup sits on `--page` in the header (`songbird-lockup-light.svg`) and the wing mark sits on `--ink` inside the hero plate (`songbird-wing.svg`).
 - Forbidden here: gradients of any kind; box-shadows and glows; cyan from the logo wordmark as a UI colour (it reads as the 2024 neon reflex); any dark-mode toggle (one art direction; `color-scheme: light`).
 - Mean page lightness committed at **0.68**; measured 0.754 (1440 full) / 0.725 (390 full) with `chromadiff`. If a new section pushes it below 0.56, something dark has crept in.
 
@@ -73,8 +73,8 @@ Fonts are self-hosted in `site/assets/fonts/` (latin subset only). No Google Fon
 
 ## Copy voice
 - Candid, mechanical, specific. Example headline: *"A firewall you review like code."* Example fact: *"An empty RuleSet is a valid, explicit statement (`rules: []`)."*
-- Status is stated, not spun: "design phase, no release yet" stays in the hero until there is a release.
-- Buttons say what happens ("Read the design documents", "Open the issue tracker"). Numbers on the page are real and dated (table caption "state as of October 2026") — update the numbers with the repo, or remove them.
+- Status is stated, not spun: "early implementation, no release yet" stays in the hero until there is a release.
+- Buttons say what happens ("Read the design documents", "Open the issue tracker"). Numbers on the page are real and dated (table caption "state as of December 2026") — update the numbers with the repo, or remove them.
 - Banned words remain banned (Seamless, Effortless, Revolutionize, Elevate, Unleash). No em-dash chains.
 
 ## Project ban additions
@@ -98,4 +98,4 @@ Fonts are self-hosted in `site/assets/fonts/` (latin subset only). No Google Fon
 3. After any edit: `node <auteur>/scripts/slopscan.mjs site` and re-shoot 390/768/1440 (`node <auteur>/scripts/shoot.mjs http://127.0.0.1:8787/ --stops 6 --breakpoints 390,768,1440 --full --reduced-motion`); compare against neighbouring sections.
 4. A new pattern is a design decision: update THIS file first.
 5. An edit that "fixes" a row in the Rejected table is a regression. Argue the row here first.
-6. Deploy: `kubectl apply -k .` from the repo root (the ConfigMap hash suffix rolls the pods).
+6. Deploy: automatic via ArgoCD on merge to `main` (see `cluster/argocd/` and `README.md`; the ConfigMap hash suffix rolls the pods). Do not run `kubectl apply -k .` directly while `selfHeal: true` is active.
