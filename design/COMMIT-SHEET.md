@@ -34,11 +34,11 @@ Nothing else is scroll-triggered. Hover/focus states are 120–160ms. `prefers-r
 
 a) **First-order (open-source security / dev tool):** near-black navy, cyan+purple glow, Inter + Space Grotesk, eyebrow kicker, 3 identical panel cards, hero-stats row, glass surfaces, light/dark toggle. This is a description of the current `songbird-site` `index.html` — receipts in git.
 b) **Second-order (avoiding a):** off-white "editorial" page, Instrument Serif headline, lots of whitespace, no colour, a serif pull-quote and a mono footer.
-c) **Ours:** a lit document page that *carries the product artefact as the hero* — a real YAML RuleSet diff on an ink plate, hot magenta pulled from the logo as the only accent, a slab serif for the prose, one drenched magenta band for the packet path. Information-dense where it matters (a real table of design artefacts with their real statuses), quiet elsewhere. The honest status line ("design phase, no release yet") is on the page, in the hero.
+c) **Ours:** a lit document page that *carries the product artefact as the hero* — a real YAML RuleSet diff on an ink plate, hot magenta pulled from the logo as the only accent, a slab serif for the prose, one drenched magenta band for the packet path. Information-dense where it matters (a real table of design artefacts with their real statuses), quiet elsewhere. The honest status line ("early implementation, no release yet") is on the page, in the hero.
 
 ## 7. House tells broken
 
-1. **Near-black by default** → the page is lit (target mean L 0.68); ink is confined to the two plates where it is *the logo's own field* and *the code's field*. Argued, not inherited.
-2. **Wordmark-as-hero** → the hero is a sentence ("A firewall you review like code.") plus the diff; the logo appears at header size and once inside the plate at ~140px, never as the headline.
-3. **Glow as depth** → no CSS glow, no box-shadow bloom, no neon outside the logo JPEG itself; depth comes from the plates' value difference and the −6rem overlap.
+1. **Near-black by default** → the page is lit (target mean L 0.68); ink is confined to the hero plate and footer where it is *the code's field* (and the brand field). Argued, not inherited.
+2. **Wordmark-as-hero** → the hero is a sentence ("A firewall you review like code.") plus the diff; the SVG lockup sits at header size and the wing mark sits inside the hero plate, never as the headline.
+3. **Glow as depth** → no CSS glow, no box-shadow bloom, no raster neon outside the OG image; depth comes from the plates' value difference and the −6rem overlap.
 Kept deliberately: a conventional header (wordmark left, links right) — no status dot, no action button, so not the "status bar" tell; and mono type, but only in code (not as corner labels).

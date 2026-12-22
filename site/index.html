@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Songbird — a firewall you review like code</title>
-  <meta name="description" content="Songbird is an open-source network firewall for Linux: YAML policy in Git, an eBPF/XDP data plane, default deny by design. Design phase, AGPL-3.0.">
+  <meta name="description" content="Songbird is an open-source network firewall for Linux: YAML policy in Git, an eBPF/XDP data plane, default deny by design. Early implementation, AGPL-3.0.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#12142b">
   <link rel="canonical" href="https://songbird-fw.org/">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://songbird-fw.org/">
   <meta property="og:title" content="Songbird — a firewall you review like code">
-  <meta property="og:description" content="Open-source network firewall for Linux. Policy is YAML in Git, the data plane is eBPF, every change is a reviewed commit. Design phase.">
+  <meta property="og:description" content="Open-source network firewall for Linux. Policy is YAML in Git, the data plane is eBPF, every change is a reviewed commit. Early implementation.">
   <meta property="og:image" content="https://songbird-fw.org/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -296,7 +296,7 @@
             <span class="file"><span class="mono">rulesets/internal-to-untrusted.yaml</span></span>
             <span class="delta"><ins>+7</ins> −0</span>
           </div>
-          <pre class="diff" aria-describedby="diff-desc"><span class="l c"><span class="k">apiVersion</span>: "config.songbird-fw.com/v1alpha1"</span><span class="l c"><span class="k">kind</span>: "RuleSet"</span><span class="l c"><span class="k">metadata</span>:</span><span class="l c">  <span class="k">name</span>: "internal-to-untrusted"</span><span class="l c"><span class="k">spec</span>:</span><span class="l c">  <span class="k">from</span>: "internal"</span><span class="l c">  <span class="k">to</span>: "untrusted"</span><span class="l c">  <span class="k">rules</span>:</span><span class="l c">    - <span class="k">name</span>: "block-printers-internet"</span><span class="l c">      <span class="k">source</span>: ["printers"]</span><span class="l c">      <span class="k">action</span>: "drop"</span><span class="l c">      <span class="k">log</span>: "all"</span><span class="l a">    - <span class="k">name</span>: "lan-web-dns"</span><span class="l a">      <span class="k">comment</span>: "Only web, DNS and ping out"</span><span class="l a">      <span class="k">source</span>: ["grp-lan"]</span><span class="l a">      <span class="k">destination</span>: ["any"]</span><span class="l a">      <span class="k">service</span>: ["web", "dns", "ping"]</span><span class="l a">      <span class="k">action</span>: "accept"</span><span class="l a">      <span class="k">nat</span>: { <span class="k">type</span>: "snat" }</span></pre>
+          <pre class="diff" aria-describedby="diff-desc"><span class="l c"><span class="k">apiVersion</span>: "config.songbird-fw.com/v1alpha1"</span><span class="l c"><span class="k">kind</span>: "RuleSet"</span><span class="l c"><span class="k">metadata</span>:</span><span class="l c">  <span class="k">name</span>: "internal-to-untrusted"</span><span class="l c"><span class="k">spec</span>:</span><span class="l c">  <span class="k">from</span>: "internal"</span><span class="l c">  <span class="k">to</span>: "untrusted"</span><span class="l c">  <span class="k">rules</span>:</span><span class="l c">    - <span class="k">name</span>: "block-printers-internet"</span><span class="l c">      <span class="k">source</span>: ["printers"]</span><span class="l c">      <span class="k">action</span>: "drop"</span><span class="l a">    - <span class="k">name</span>: "lan-web-dns"</span><span class="l a">      <span class="k">comment</span>: "Only web, DNS and ping out"</span><span class="l a">      <span class="k">source</span>: ["grp-lan"]</span><span class="l a">      <span class="k">destination</span>: ["any"]</span><span class="l a">      <span class="k">service</span>: ["web", "dns", "ping"]</span><span class="l a">      <span class="k">action</span>: "accept"</span><span class="l a">      <span class="k">nat</span>: { <span class="k">type</span>: "snat" }</span></pre>
           <figcaption class="plate-foot" id="diff-desc">
             <span class="ok">schema: 60 objects, 0 errors</span>
             <span class="ok">2 approvals</span>
@@ -414,12 +414,12 @@
             <tr>
               <th scope="row"><a href="https://docs.songbird-fw.org/02-project-plan/" rel="noopener">Project Plan</a></th>
               <td>Release roadmap, scope of MVP 0.1, milestones, work breakdown, risks, process rules.</td>
-              <td class="state">0.2.11-draft <i>for team decision</i></td>
+              <td class="state">0.2.12-draft <i>for team decision</i></td>
             </tr>
             <tr>
               <th scope="row"><a href="https://docs.songbird-fw.org/03-architecture/" rel="noopener">Architecture</a></th>
               <td>Domain model, component view, reconciliation loop, eBPF data plane with its pipeline, conntrack and NAT design.</td>
-              <td class="state">data plane 3.6-draft <i>for review</i></td>
+              <td class="state">data plane 3.7-draft <i>for review</i></td>
             </tr>
             <tr>
               <th scope="row"><a href="https://docs.songbird-fw.org/04-adr/" rel="noopener">Decision records</a></th>
@@ -428,7 +428,7 @@
             </tr>
             <tr>
               <th scope="row"><a href="https://docs.songbird-fw.org/07-schema/" rel="noopener">Configuration schema</a></th>
-              <td>JSON Schema 2020-12 for <code>config.songbird-fw.com/v1alpha1</code>: Address, AddressGroup, Service, Interface, Zone, RuleSet, Color, System. Example configuration and a negative corpus.</td>
+              <td>JSON Schema 2020-12 for <code>config.songbird-fw.com/v1alpha1</code>: Address, AddressGroup, Service, ServiceGroup, Interface, Zone, RuleSet, Color, System. Example configuration and a negative corpus.</td>
               <td class="state">60 valid objects <i>80 cases that must fail</i></td>
             </tr>
             <tr>
