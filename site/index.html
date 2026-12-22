@@ -284,7 +284,7 @@
         <div class="hero-copy">
           <h1 id="h1">A firewall you <span class="u">review</span> like code.</h1>
           <p class="lead">Songbird is an open-source network firewall for Linux. Policy is YAML in a Git repository, the data plane is eBPF on the NIC, and a change reaches production the way code does: as a validated, reviewed commit.</p>
-          <p class="status"><b>Status:</b> design phase, no release yet. The requirements, the architecture, twenty-one decision records, the configuration schema and the Go validator CLI are public; the rest of the code is written as a consequence of those documents.</p>
+          <p class="status"><b>Status:</b> early implementation, no release yet. The requirements, the architecture, twenty-one decision records, the configuration schema, the Go validator CLI and the eBPF data-plane core (milestone M2: parser, bit-vector classifier, conntrack, ring-buffer events, local-in and netns forwarding tests) are public; control-plane reconciliation (M3) and NAT (M4) are next.</p>
           <div class="cta-row">
             <a class="button button-primary" href="https://docs.songbird-fw.org/" rel="noopener">Read the design documents</a>
             <a class="button button-ghost" href="https://github.com/songbird-fw/songbird-fw" rel="noopener">Follow on GitHub</a>
@@ -414,12 +414,12 @@
             <tr>
               <th scope="row"><a href="https://docs.songbird-fw.org/02-project-plan/" rel="noopener">Project Plan</a></th>
               <td>Release roadmap, scope of MVP 0.1, milestones, work breakdown, risks, process rules.</td>
-              <td class="state">0.2.10-draft <i>for team decision</i></td>
+              <td class="state">0.2.11-draft <i>for team decision</i></td>
             </tr>
             <tr>
               <th scope="row"><a href="https://docs.songbird-fw.org/03-architecture/" rel="noopener">Architecture</a></th>
               <td>Domain model, component view, reconciliation loop, eBPF data plane with its pipeline, conntrack and NAT design.</td>
-              <td class="state">data plane 3.4-draft <i>for review</i></td>
+              <td class="state">data plane 3.6-draft <i>for review</i></td>
             </tr>
             <tr>
               <th scope="row"><a href="https://docs.songbird-fw.org/04-adr/" rel="noopener">Decision records</a></th>
@@ -434,7 +434,7 @@
             <tr>
               <th scope="row"><a href="https://docs.songbird-fw.org/06-test-plan/" rel="noopener">Test Plan</a></th>
               <td>How each requirement is verified: unit, eBPF, integration, benchmark; the coverage matrix from requirement to test.</td>
-              <td class="state">0.1.8-draft <i>milestone M0</i></td>
+              <td class="state">0.1.9-draft <i>updated through M2</i></td>
             </tr>
           </tbody>
         </table>
@@ -452,7 +452,7 @@
       <div class="container contribute-grid">
         <div>
           <h2 id="contrib-h">Where help is useful right now</h2>
-          <p class="intro" style="margin-top:1rem">The validator and formatter are in Go while the eBPF data plane is still ahead, so the most valuable contributions right now are a second pair of eyes on a decision, a configuration that should not validate, or a NIC that does not behave.</p>
+          <p class="intro" style="margin-top:1rem">The validator, formatter and eBPF data-plane core are in place while control-plane reconciliation and NAT are next, so the most valuable contributions right now are a second pair of eyes on a decision, a configuration that should not validate, or a NIC that does not behave.</p>
           <div class="cta-row">
             <a class="button button-primary" href="https://github.com/songbird-fw/songbird-fw/issues" rel="noopener">Open the issue tracker</a>
             <a href="mailto:contact@songbird-fw.com">contact@songbird-fw.com</a>
